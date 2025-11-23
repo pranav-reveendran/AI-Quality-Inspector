@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ai-quality-inspector-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./models:/app/models
+      - ./data:/app/data
+      - ./logs:/app/logs
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: python -m ai_quality_inspector.src.api --host 0.0.0.0 --port 8000
+    restart: unless-stopped
+    networks:
+      - ai-quality-network
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ai-quality-inspector-dashboard
+    ports:
+      - "8050:8050"
+    volumes:
+      - ./models:/app/models
+      - ./data:/app/data
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: python ai_quality_inspector/dashboard/app.py --host 0.0.0.0 --port 8050
+    restart: unless-stopped
+    networks:
+      - ai-quality-network
+    depends_on:
+      - api
+
+networks:
+  ai-quality-network:
+    driver: bridge
+
+volumes:
+  models:
+  data:
+  logs:
