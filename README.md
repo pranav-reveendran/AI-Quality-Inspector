@@ -1,19 +1,7 @@
 # AI Quality Inspector
 
-Detect product defects with unsupervised computer-vision anomaly detection.
+Visual inspection for manufacturing defects (scratches, dents, anomalies) trained mostly on “normal” images.
 
-## Problem
+Useful when labeled defect data is scarce but you still need reliable flags on the line.
 
-Visual quality checks are slow and inconsistent when done only by hand.
-
-## Approach
-
-Train on normal product images, then flag scratches, dents, and other anomalies without needing a large labeled defect set.
-
-## Stack
-
-Python · computer vision · unsupervised anomaly detection
-
-## Use case
-
-Industrial visual inspection prototypes.
+**Skills:** computer vision · anomaly detection · Python
